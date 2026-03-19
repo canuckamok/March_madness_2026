@@ -1,349 +1,304 @@
+==========================================================================
+  2026 NCAA TOURNAMENT — POOL-OPTIMIZED BRACKET
+  Strategy: pick high-value upsets others won't, not all chalk
+==========================================================================
 
-========================================================================
-  TEAM ELO RATINGS (model inputs)
-========================================================================
-
-  EAST REGION  (ranked by ELO)
-  Team                      Seed  Record    Conf       ELO   Notes
-  ─────────────────────────────────────────────────────────────────
-  Duke                       #1    32-2       ACC         1894  Cameron Boozer, #1 overall seed, 17
-  UConn                      #2    29-5       BigEast     1714  Dan Hurley, back-to-back champ cult
-  Michigan State             #3    25-7       BigTen      1645  Tom Izzo, tournament legend
-  Kansas                     #4    23-10      Big12       1589  Bill Self, storied program
-  St. John's                 #5    28-6       BigEast     1535  Rick Pitino, strong Big East run
-  Louisville                 #6    23-10      ACC         1492  
-  UCLA                       #7    23-11      BigTen      1454  
-  TCU                        #9    22-11      Big12       1433  Solid Big 12 program
-  Northern Iowa              #12   24-9       MVC         1415  MVC champs, experienced squad
-  Ohio State                 #8    21-12      BigTen      1414  Inconsistent year
-  South Florida              #11   20-13      AAC         1387  
-  UCF                        #10   21-11      BigTen      1377  
-  Cal Baptist                #13   22-12      WAC         1333  
-  N Dakota State             #14   24-9       Summit      1325  Summit champs
-  Furman                     #15   24-10      SoCon       1256  
-  Siena                      #16   20-15      MAAC        1104  
-
-  WEST REGION  (ranked by ELO)
-  Team                      Seed  Record    Conf       ELO   Notes
-  ─────────────────────────────────────────────────────────────────
-  Arizona                    #1    32-2       Big12       1890  Tommy Lloyd, Big 12 champs, beat Ho
-  Purdue                     #2    27-8       BigTen      1712  Big Ten champs, Braden Smith histor
-  Gonzaga                    #3    30-3       WCC         1641  Graham Ike 19.7 ppg, best WCC
-  Arkansas                   #4    26-8       SEC         1595  Calipari, Darius Acuff Jr.
-  Wisconsin                  #5    24-10      BigTen      1528  
-  BYU                        #6    23-11      Big12       1494  AJ Dybantsa potential #1 pick, elec
-  Miami FL                   #7    25-8       ACC         1464  
-  Utah State                 #9    28-6       MWC         1430  Strong record, Mountain West
-  Villanova                  #8    24-8       BigEast     1423  Always dangerous
-  Texas                      #11   20-13      SEC         1411  First Four winner, power program
-  High Point                 #12   26-8       BigSouth    1403  
-  Missouri                   #10   21-12      SEC         1377  
-  Hawaii                     #13   22-11      BigWest     1340  
-  Kennesaw State             #14   21-13      ASUN        1315  
-  Queens                     #15   22-11      ASUN        1250  
-  LIU                        #16   22-12      NEC         1098  
-
-  MIDWEST REGION  (ranked by ELO)
-  Team                      Seed  Record    Conf       ELO   Notes
-  ─────────────────────────────────────────────────────────────────
-  Michigan                   #1    31-3       BigTen      1885  Dusty May, Yaxel Lendeborg B10 POY;
-  Iowa State                 #2    27-7       Big12       1715  Elite defense, Jefferson 16.9/7.6, 
-  Virginia                   #3    29-5       ACC         1652  Malik Thomas + Thijs de Ridder
-  Alabama                    #4    23-9       SEC         1584  Labaron Philon star, but 2nd scorer
-  Texas Tech                 #5    22-10      Big12       1518  JT Toppin torn ACL — huge loss
-  Tennessee                  #6    22-11      SEC         1490  Nate Ament + Ja'Kobi Gillespie
-  Kentucky                   #7    21-13      SEC         1446  Hot and cold, worst #7 per analysts
-  Saint Louis                #9    28-5       A10         1433  Exceptional 28-5 record for a 9 see
-  Georgia                    #8    22-10      SEC         1423  
-  Miami OH                   #11   31-2       MAC         1415  31-2! Undefeated regular season! Fi
-  Akron                      #12   24-9       MAC         1414  3 senior guards 37%+ from 3, 3rd st
-  Santa Clara                #10   26-8       WCC         1378  Highest-rated #10 per KenPom
-  Hofstra                    #13   23-10      CAA         1344  
-  Wright State               #14   22-12      Horizon     1320  
-  Tennessee St               #15   20-14      SWAC        1233  
-  UMBC                       #16   20-14      AE          1100  First Four winner
-
-  SOUTH REGION  (ranked by ELO)
-  Team                      Seed  Record    Conf       ELO   Notes
-  ─────────────────────────────────────────────────────────────────
-  Florida                    #1    26-7       SEC         1879  Lost SEC semis, still dominant
-  Houston                    #2    28-6       Big12       1717  Kelvin Sampson, elite program, home
-  Illinois                   #3    24-8       BigTen      1641  
-  Nebraska                   #4    26-6       BigTen      1598  26-6 excellent record
-  Vanderbilt                 #5    26-8       SEC         1534  
-  North Carolina             #6    24-8       ACC         1498  Big program, always dangerous
-  Saint Mary's               #7    27-5       WCC         1459  27-5 exceptional record for a 7 see
-  Iowa                       #9    21-12      BigTen      1428  
-  Clemson                    #8    24-10      ACC         1428  
-  McNeese                    #12   26-8       Southland   1404  Strong record
-  VCU                        #11   23-10      A10         1400  HAVOC defense, tournament-tested
-  Texas A&M                  #10   20-13      SEC         1373  
-  Troy                       #13   23-10      SunBelt     1346  
-  Penn                       #14   20-14      Ivy         1302  
-  Idaho                      #15   22-12      BigSky      1253  
-  Prairie View               #16   19-15      SWAC        1093  First Four winner
-========================================================================
-  2026 NCAA MARCH MADNESS BRACKET — AI PREDICTION MODEL
-  ELO-calibrated to historical seed win rates + team quality factors
-========================================================================
-
-────────────────────────────────────────────────────────────────────────
-  EAST REGION
-────────────────────────────────────────────────────────────────────────
+──────────────────────────────────────────────────────────────────────────
+  ▶ EAST REGION
+──────────────────────────────────────────────────────────────────────────
 
   [Round of 64]
-    #1 Duke                   (ELO 1894) vs #16 Siena                  (ELO 1104)
-    → PICK: Duke  (98.9% confidence)
+    #1 Duke                   vs #16 Siena
+    → PICK: Duke  (99.0%)
 
-    #8 Ohio State             (ELO 1414) vs #9 TCU                    (ELO 1433)
-    → PICK: TCU  (52.6% confidence) ⚡ UPSET! (9 over 8)
+    #8 Ohio State             vs #9 TCU
+    → PICK: TCU  (52.6%)
 
-    #5 St. John's             (ELO 1535) vs #12 Northern Iowa          (ELO 1415)
-    → PICK: St. John's  (66.6% confidence)
+    #5 St. John's             vs #12 Northern Iowa
+    → PICK: Northern Iowa  (33.4%)  ⚡ UPSET  (#12 over #5)
+      WHY: Classic 12-over-5 trap game. MVC champs, 3 experienced senior guards, 70% historically
 
-    #4 Kansas                 (ELO 1589) vs #13 Cal Baptist            (ELO 1333)
-    → PICK: Kansas  (81.3% confidence)
+    #4 Kansas                 vs #13 Cal Baptist
+    → PICK: Kansas  (81.3%)
 
-    #6 Louisville             (ELO 1492) vs #11 South Florida          (ELO 1387)
-    → PICK: Louisville  (64.6% confidence)
+    #6 Louisville             vs #11 South Florida
+    → PICK: Louisville  (64.6%)
 
-    #3 Michigan State         (ELO 1645) vs #14 N Dakota State         (ELO 1325)
-    → PICK: Michigan State  (86.4% confidence)
+    #3 Michigan State         vs #14 N Dakota State
+    → PICK: Michigan State  (86.4%)
 
-    #7 UCLA                   (ELO 1454) vs #10 UCF                    (ELO 1377)
-    → PICK: UCLA  (60.8% confidence)
+    #7 UCLA                   vs #10 UCF
+    → PICK: UCLA  (60.8%)
 
-    #2 UConn                  (ELO 1714) vs #15 Furman                 (ELO 1256)
-    → PICK: UConn  (93.3% confidence)
+    #2 UConn                  vs #15 Furman
+    → PICK: UConn  (93.3%)
 
 
   [Round of 32]
-    #1 Duke                   (ELO 1894) vs #9 TCU                    (ELO 1433)
-    → PICK: Duke  (93.4% confidence)
+    #1 Duke                   vs #9 TCU
+    → PICK: Duke  (93.4%)
 
-    #5 St. John's             (ELO 1535) vs #4 Kansas                 (ELO 1589)
-    → PICK: Kansas  (57.8% confidence)
+    #12 Northern Iowa          vs #4 Kansas
+    → PICK: Kansas  (73.2%)
 
-    #6 Louisville             (ELO 1492) vs #3 Michigan State         (ELO 1645)
-    → PICK: Michigan State  (70.8% confidence)
+    #6 Louisville             vs #3 Michigan State
+    → PICK: Michigan State  (70.8%)
 
-    #7 UCLA                   (ELO 1454) vs #2 UConn                  (ELO 1714)
-    → PICK: UConn  (81.7% confidence)
+    #7 UCLA                   vs #2 UConn
+    → PICK: UConn  (81.7%)
 
 
   [Sweet 16]
-    #1 Duke                   (ELO 1894) vs #4 Kansas                 (ELO 1589)
-    → PICK: Duke  (85.3% confidence)
+    #1 Duke                   vs #4 Kansas
+    → PICK: Duke  (85.3%)
 
-    #3 Michigan State         (ELO 1645) vs #2 UConn                  (ELO 1714)
-    → PICK: UConn  (59.7% confidence)
+    #3 Michigan State         vs #2 UConn
+    → PICK: UConn  (59.7%)
 
 
   [Elite Eight]
-    #1 Duke                   (ELO 1894) vs #2 UConn                  (ELO 1714)
-    → PICK: Duke  (73.8% confidence)
+    #1 Duke                   vs #2 UConn
+    → PICK: Duke  (73.8%)
 
-  ★  East Region Champion: #1 Duke
+  ★  East Champion → #1 DUKE
 
-────────────────────────────────────────────────────────────────────────
-  WEST REGION
-────────────────────────────────────────────────────────────────────────
+──────────────────────────────────────────────────────────────────────────
+  ▶ WEST REGION
+──────────────────────────────────────────────────────────────────────────
 
   [Round of 64]
-    #1 Arizona                (ELO 1890) vs #16 LIU                    (ELO 1098)
-    → PICK: Arizona  (99.0% confidence)
+    #1 Arizona                vs #16 LIU
+    → PICK: Arizona  (99.0%)
 
-    #8 Villanova              (ELO 1423) vs #9 Utah State             (ELO 1430)
-    → PICK: Utah State  (51.0% confidence) ⚡ UPSET! (9 over 8)
+    #8 Villanova              vs #9 Utah State
+    → PICK: Utah State  (51.0%)
 
-    #5 Wisconsin              (ELO 1528) vs #12 High Point             (ELO 1403)
-    → PICK: Wisconsin  (67.2% confidence)
+    #5 Wisconsin              vs #12 High Point
+    → PICK: Wisconsin  (67.2%)
 
-    #4 Arkansas               (ELO 1595) vs #13 Hawaii                 (ELO 1340)
-    → PICK: Arkansas  (81.3% confidence)
+    #4 Arkansas               vs #13 Hawaii
+    → PICK: Arkansas  (81.8%)
 
-    #6 BYU                    (ELO 1494) vs #11 Texas                  (ELO 1411)
-    → PICK: BYU  (61.6% confidence)
+    #6 BYU                    vs #11 Texas
+    → PICK: BYU  (61.6%)
 
-    #3 Gonzaga                (ELO 1641) vs #14 Kennesaw State         (ELO 1315)
-    → PICK: Gonzaga  (86.7% confidence)
+    #3 Gonzaga                vs #14 Kennesaw State
+    → PICK: Gonzaga  (86.9%)
 
-    #7 Miami FL               (ELO 1464) vs #10 Missouri               (ELO 1377)
-    → PICK: Miami FL  (62.2% confidence)
+    #7 Miami FL               vs #10 Missouri
+    → PICK: Miami FL  (62.2%)
 
-    #2 Purdue                 (ELO 1712) vs #15 Queens                 (ELO 1250)
-    → PICK: Purdue  (93.5% confidence)
+    #2 Purdue                 vs #15 Queens
+    → PICK: Purdue  (93.6%)
 
 
   [Round of 32]
-    #1 Arizona                (ELO 1890) vs #9 Utah State             (ELO 1430)
-    → PICK: Arizona  (93.4% confidence)
+    #1 Arizona                vs #9 Utah State
+    → PICK: Arizona  (93.4%)
 
-    #5 Wisconsin              (ELO 1528) vs #4 Arkansas               (ELO 1595)
-    → PICK: Arkansas  (59.6% confidence)
+    #5 Wisconsin              vs #4 Arkansas
+    → PICK: Arkansas  (59.6%)
 
-    #6 BYU                    (ELO 1494) vs #3 Gonzaga                (ELO 1641)
-    → PICK: Gonzaga  (70.0% confidence)
+    #6 BYU                    vs #3 Gonzaga
+    → PICK: BYU  (30.0%)  ⚡ UPSET  (#6 over #3)
+      WHY: R32: AJ Dybantsa is generational (#1 NBA pick). Ceiling team that can get hot in March
 
-    #7 Miami FL               (ELO 1464) vs #2 Purdue                 (ELO 1712)
-    → PICK: Purdue  (80.7% confidence)
+    #7 Miami FL               vs #2 Purdue
+    → PICK: Purdue  (80.7%)
 
 
   [Sweet 16]
-    #1 Arizona                (ELO 1890) vs #4 Arkansas               (ELO 1595)
-    → PICK: Arizona  (84.5% confidence)
+    #1 Arizona                vs #4 Arkansas
+    → PICK: Arizona  (84.5%)
 
-    #3 Gonzaga                (ELO 1641) vs #2 Purdue                 (ELO 1712)
-    → PICK: Purdue  (60.0% confidence)
+    #6 BYU                    vs #2 Purdue
+    → PICK: Purdue  (77.8%)
 
 
   [Elite Eight]
-    #1 Arizona                (ELO 1890) vs #2 Purdue                 (ELO 1712)
-    → PICK: Arizona  (73.6% confidence)
+    #1 Arizona                vs #2 Purdue
+    → PICK: Arizona  (73.6%)
 
-  ★  West Region Champion: #1 Arizona
+  ★  West Champion → #1 ARIZONA
 
-────────────────────────────────────────────────────────────────────────
-  MIDWEST REGION
-────────────────────────────────────────────────────────────────────────
+──────────────────────────────────────────────────────────────────────────
+  ▶ MIDWEST REGION
+──────────────────────────────────────────────────────────────────────────
 
   [Round of 64]
-    #1 Michigan               (ELO 1885) vs #16 UMBC                   (ELO 1100)
-    → PICK: Michigan  (98.9% confidence)
+    #1 Michigan               vs #16 UMBC
+    → PICK: Michigan  (98.9%)
 
-    #8 Georgia                (ELO 1423) vs #9 Saint Louis            (ELO 1433)
-    → PICK: Saint Louis  (51.3% confidence) ⚡ UPSET! (9 over 8)
+    #8 Georgia                vs #9 Saint Louis
+    → PICK: Saint Louis  (51.3%)
 
-    #5 Texas Tech             (ELO 1518) vs #12 Akron                  (ELO 1414)
-    → PICK: Texas Tech  (64.6% confidence)
+    #5 Texas Tech             vs #12 Akron
+    → PICK: Akron  (35.4%)  ⚡ UPSET  (#12 over #5)
+      WHY: JT Toppin (Preseason POY) out with ACL tear — Tech loses their entire identity
 
-    #4 Alabama                (ELO 1584) vs #13 Hofstra                (ELO 1344)
-    → PICK: Alabama  (79.8% confidence)
+    #4 Alabama                vs #13 Hofstra
+    → PICK: Alabama  (79.8%)
 
-    #6 Tennessee              (ELO 1490) vs #11 Miami OH               (ELO 1415)
-    → PICK: Tennessee  (60.6% confidence)
+    #6 Tennessee              vs #11 Miami OH
+    → PICK: Miami OH  (39.4%)  ⚡ UPSET  (#11 over #6)
+      WHY: 31-2 regular season! Undefeated MAC regular season. Best Cinderella data in years
 
-    #3 Virginia               (ELO 1652) vs #14 Wright State           (ELO 1320)
-    → PICK: Virginia  (87.1% confidence)
+    #3 Virginia               vs #14 Wright State
+    → PICK: Virginia  (87.1%)
 
-    #7 Kentucky               (ELO 1446) vs #10 Santa Clara            (ELO 1378)
-    → PICK: Kentucky  (59.7% confidence)
+    #7 Kentucky               vs #10 Santa Clara
+    → PICK: Santa Clara  (40.3%)  ⚡ UPSET  (#10 over #7)
+      WHY: KenPom's highest-rated 10-seed vs analysts' worst 7-seed. Kentucky is hot-and-cold
 
-    #2 Iowa State             (ELO 1715) vs #15 Tennessee St           (ELO 1233)
-    → PICK: Iowa State  (94.1% confidence)
+    #2 Iowa State             vs #15 Tennessee St
+    → PICK: Iowa State  (94.1%)
 
 
   [Round of 32]
-    #1 Michigan               (ELO 1885) vs #9 Saint Louis            (ELO 1433)
-    → PICK: Michigan  (93.1% confidence)
+    #1 Michigan               vs #9 Saint Louis
+    → PICK: Michigan  (93.1%)
 
-    #5 Texas Tech             (ELO 1518) vs #4 Alabama                (ELO 1584)
-    → PICK: Alabama  (59.3% confidence)
+    #12 Akron                  vs #4 Alabama
+    → PICK: Alabama  (72.7%)
 
-    #6 Tennessee              (ELO 1490) vs #3 Virginia               (ELO 1652)
-    → PICK: Virginia  (71.7% confidence)
+    #11 Miami OH               vs #3 Virginia
+    → PICK: Virginia  (79.6%)
 
-    #7 Kentucky               (ELO 1446) vs #2 Iowa State             (ELO 1715)
-    → PICK: Iowa State  (82.5% confidence)
+    #10 Santa Clara            vs #2 Iowa State
+    → PICK: Iowa State  (87.5%)
 
 
   [Sweet 16]
-    #1 Michigan               (ELO 1885) vs #4 Alabama                (ELO 1584)
-    → PICK: Michigan  (85.0% confidence)
+    #1 Michigan               vs #4 Alabama
+    → PICK: Michigan  (85.0%)
 
-    #3 Virginia               (ELO 1652) vs #2 Iowa State             (ELO 1715)
-    → PICK: Iowa State  (59.0% confidence)
+    #3 Virginia               vs #2 Iowa State
+    → PICK: Iowa State  (59.0%)
 
 
   [Elite Eight]
-    #1 Michigan               (ELO 1885) vs #2 Iowa State             (ELO 1715)
-    → PICK: Michigan  (72.7% confidence)
+    #1 Michigan               vs #2 Iowa State
+    → PICK: Iowa State  (27.3%)  ⚡ UPSET  (#2 over #1)
+      WHY: ELITE EIGHT: Analysts favor Iowa State, elite defense, Jefferson 16.9/7.6, experience
 
-  ★  Midwest Region Champion: #1 Michigan
+  ★  Midwest Champion → #2 IOWA STATE
 
-────────────────────────────────────────────────────────────────────────
-  SOUTH REGION
-────────────────────────────────────────────────────────────────────────
+──────────────────────────────────────────────────────────────────────────
+  ▶ SOUTH REGION
+──────────────────────────────────────────────────────────────────────────
 
   [Round of 64]
-    #1 Florida                (ELO 1879) vs #16 Prairie View           (ELO 1093)
-    → PICK: Florida  (98.9% confidence)
+    #1 Florida                vs #16 Prairie View
+    → PICK: Florida  (98.9%)
 
-    #8 Clemson                (ELO 1428) vs #9 Iowa                   (ELO 1428)
-    → PICK: Iowa  (50.1% confidence) ⚡ UPSET! (9 over 8)
+    #8 Clemson                vs #9 Iowa
+    → PICK: Iowa  (50.1%)
 
-    #5 Vanderbilt             (ELO 1534) vs #12 McNeese                (ELO 1404)
-    → PICK: Vanderbilt  (67.9% confidence)
+    #5 Vanderbilt             vs #12 McNeese
+    → PICK: Vanderbilt  (67.9%)
 
-    #4 Nebraska               (ELO 1598) vs #13 Troy                   (ELO 1346)
-    → PICK: Nebraska  (81.0% confidence)
+    #4 Nebraska               vs #13 Troy
+    → PICK: Nebraska  (81.0%)
 
-    #6 North Carolina         (ELO 1498) vs #11 VCU                    (ELO 1400)
-    → PICK: North Carolina  (63.8% confidence)
+    #6 North Carolina         vs #11 VCU
+    → PICK: VCU  (36.2%)  ⚡ UPSET  (#11 over #6)
+      WHY: HAVOC defense eats up big-program offenses. A-10 tested. UNC overseeded at 6
 
-    #3 Illinois               (ELO 1641) vs #14 Penn                   (ELO 1302)
-    → PICK: Illinois  (87.5% confidence)
+    #3 Illinois               vs #14 Penn
+    → PICK: Illinois  (87.5%)
 
-    #7 Saint Mary's           (ELO 1459) vs #10 Texas A&M              (ELO 1373)
-    → PICK: Saint Mary's  (62.1% confidence)
+    #7 Saint Mary's           vs #10 Texas A&M
+    → PICK: Saint Mary's  (62.1%)
 
-    #2 Houston                (ELO 1717) vs #15 Idaho                  (ELO 1253)
-    → PICK: Houston  (93.5% confidence)
+    #2 Houston                vs #15 Idaho
+    → PICK: Houston  (93.6%)
 
 
   [Round of 32]
-    #1 Florida                (ELO 1879) vs #9 Iowa                   (ELO 1428)
-    → PICK: Florida  (93.1% confidence)
+    #1 Florida                vs #9 Iowa
+    → PICK: Florida  (93.1%)
 
-    #5 Vanderbilt             (ELO 1534) vs #4 Nebraska               (ELO 1598)
-    → PICK: Nebraska  (59.1% confidence)
+    #5 Vanderbilt             vs #4 Nebraska
+    → PICK: Nebraska  (59.1%)
 
-    #6 North Carolina         (ELO 1498) vs #3 Illinois               (ELO 1641)
-    → PICK: Illinois  (69.4% confidence)
+    #11 VCU                    vs #3 Illinois
+    → PICK: Illinois  (80.0%)
 
-    #7 Saint Mary's           (ELO 1459) vs #2 Houston                (ELO 1717)
-    → PICK: Houston  (81.6% confidence)
+    #7 Saint Mary's           vs #2 Houston
+    → PICK: Houston  (81.6%)
 
 
   [Sweet 16]
-    #1 Florida                (ELO 1879) vs #4 Nebraska               (ELO 1598)
-    → PICK: Florida  (83.4% confidence)
+    #1 Florida                vs #4 Nebraska
+    → PICK: Florida  (83.4%)
 
-    #3 Illinois               (ELO 1641) vs #2 Houston                (ELO 1717)
-    → PICK: Houston  (60.8% confidence)
+    #3 Illinois               vs #2 Houston
+    → PICK: Houston  (60.8%)
 
 
   [Elite Eight]
-    #1 Florida                (ELO 1879) vs #2 Houston                (ELO 1717)
-    → PICK: Florida  (71.7% confidence)
+    #1 Florida                vs #2 Houston
+    → PICK: Houston  (28.3%)  ⚡ UPSET  (#2 over #1)
+      WHY: ELITE EIGHT: Sampson is elite tourney coach, Houston plays Sweet 16 near home in TX
 
-  ★  South Region Champion: #1 Florida
+  ★  South Champion → #2 HOUSTON
 
-════════════════════════════════════════════════════════════════════════
+══════════════════════════════════════════════════════════════════════════
   FINAL FOUR
-════════════════════════════════════════════════════════════════════════
+══════════════════════════════════════════════════════════════════════════
 
-  #1 Duke (East) vs #1 Florida (South)
-  → PICK: Duke  (52.2% confidence)
+  #1 Duke (East) vs #2 Houston (South)
+  → PICK: Duke  (73.5%)
 
-  #1 Arizona (West) vs #1 Michigan (Midwest)
-  → PICK: Arizona  (50.7% confidence)
+  #1 Arizona (West) vs #2 Iowa State (Midwest)
+  → PICK: Arizona  (73.2%)
 
-════════════════════════════════════════════════════════════════════════
+══════════════════════════════════════════════════════════════════════════
   NATIONAL CHAMPIONSHIP
-════════════════════════════════════════════════════════════════════════
+══════════════════════════════════════════════════════════════════════════
 
   #1 Duke (East) vs #1 Arizona (West)
-  → PICK: Duke  (50.6% confidence)
+  → PICK: Arizona  (49.4%)
 
-★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
-  🏆  2026 NATIONAL CHAMPION: #1 DUKE
-★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+  CHAMPION: #1 ARIZONA
+★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
 
-========================================================================
-  PREDICTED UPSETS & CINDERELLAS
-========================================================================
-  ⚡  TCU (#9) over Ohio State (#8)  —  Round of 64, East  (52.6%)
-  ⚡  Utah State (#9) over Villanova (#8)  —  Round of 64, West  (51.0%)
-  ⚡  Saint Louis (#9) over Georgia (#8)  —  Round of 64, Midwest  (51.3%)
-  ⚡  Iowa (#9) over Clemson (#8)  —  Round of 64, South  (50.1%)
+══════════════════════════════════════════════════════════════════════════
+  UPSET PICKS SUMMARY  (your differentiators)
+══════════════════════════════════════════════════════════════════════════
+
+  ⚡ #12 Northern Iowa over #5 St. John's
+     Round: Round of 64 | East | Model P(upset): 33.4%
+     Classic 12-over-5 trap game. MVC champs, 3 experienced senior guards, 70% historically
+
+  ⚡ #6 BYU over #3 Gonzaga
+     Round: Round of 32 | West | Model P(upset): 30.0%
+     R32: AJ Dybantsa is generational (#1 NBA pick). Ceiling team that can get hot in March
+
+  ⚡ #12 Akron over #5 Texas Tech
+     Round: Round of 64 | Midwest | Model P(upset): 35.4%
+     JT Toppin (Preseason POY) out with ACL tear — Tech loses their entire identity
+
+  ⚡ #11 Miami OH over #6 Tennessee
+     Round: Round of 64 | Midwest | Model P(upset): 39.4%
+     31-2 regular season! Undefeated MAC regular season. Best Cinderella data in years
+
+  ⚡ #10 Santa Clara over #7 Kentucky
+     Round: Round of 64 | Midwest | Model P(upset): 40.3%
+     KenPom's highest-rated 10-seed vs analysts' worst 7-seed. Kentucky is hot-and-cold
+
+  ⚡ #2 Iowa State over #1 Michigan
+     Round: Elite Eight | Midwest | Model P(upset): 27.3%
+     ELITE EIGHT: Analysts favor Iowa State, elite defense, Jefferson 16.9/7.6, experience
+
+  ⚡ #11 VCU over #6 North Carolina
+     Round: Round of 64 | South | Model P(upset): 36.2%
+     HAVOC defense eats up big-program offenses. A-10 tested. UNC overseeded at 6
+
+  ⚡ #2 Houston over #1 Florida
+     Round: Elite Eight | South | Model P(upset): 28.3%
+     ELITE EIGHT: Sampson is elite tourney coach, Houston plays Sweet 16 near home in TX
+
+  Total upsets picked: 8
+  Champion: Arizona (1-seed, West — not the consensus #1 Duke pick)
